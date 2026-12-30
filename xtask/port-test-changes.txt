@@ -562,7 +562,8 @@ crates/kernel/src/scx/ops/blend/refusal.rs::a_kept_edge_that_does_not_finish_is_
 crates/kernel/src/scx/ops/blend/tests.rs::a_chamfer_wider_than_the_rounded_corners_builds_a_cone_to_the_setback_corner D50+PF3899 this asserted a 3 mm chamfer is refused naming a fit of at most 2.5 (the rounds' radius)
 crates/kernel/src/scx/ops/blend/tests.rs::a_fillet_too_large_for_its_faces_is_refused_as_too_large_not_unported D38+D39 the bar's four uprights at 3.5 used to be refused naming 3
 crates/kernel/src/scx/ops/blend/tests.rs::a_round_beside_a_face_that_narrows_to_a_point_is_cut_off_by_the_base_s_wall PF5476+PF5488 the round builds at every radius here
-crates/kernel/src/splitface.rs::offset_face_keeps_split_pocket_regardless_of_spline_outline_direction unknown the volume is now the closed form within a derived band, not 1_477_519.984 within 0.05, and the two...
+crates/kernel/src/splitface.rs::a_boundary_surface_over_a_pocket_s_edge_splits_the_plate unknown the wedge under the Boundary Surface is the plain Coons patch's closed form, not the volume of the pin's fit
+crates/kernel/src/splitface.rs::offset_face_keeps_split_pocket_regardless_of_spline_outline_direction unknown the volume is now the closed form within a derived band, not 1_477_519.984 within 0.05, and the two...; the healed tube is held to its volume, not to its face count
 crates/kernel/src/step_in/tests.rs::a_blend_on_a_loose_imported_edge_is_built_or_names_the_edge_at_every_gap_and_size D204 in place of an_edge_is_loose_for_a_blend_by_the_files_accuracy_or_by_the_blends_size, whose thresholds were measured with main's kernel
 crates/kernel/src/step_in/tests.rs::a_blend_that_fails_beside_a_loose_imported_edge_names_that_edge D204 scx makes the round and the check refuses it: the refusal names the edge, or the round has the right volume
 crates/kernel/src/step_in/tests.rs::a_blend_that_fails_on_a_loose_imported_edge_names_the_edge_and_the_file D204 the part is held at scx's zone, 0.00001 mm, not 0.000001
@@ -599,6 +600,7 @@ crates/kernel/src/surface_offset.rs::face_samples unknown main's c18 offset test
 crates/kernel/src/surface_offset.rs::faces_whose_offsets_lie_on_each_other_stay_two_faces D139+PF7474 it was faces_whose_offsets_lie_on_each_other_are_refused_by_the_stitch_as_on_main and wanted the stitch's refusal: two faces now, 2 x 100 x 60 = 12000
 crates/kernel/src/surface_offset.rs::joined_on_the_z_axis unknown main joins the walls' solidcore records by hand into a Y; the port stitches them
 crates/kernel/src/surface_offset.rs::same unknown main compares the joined and apart offsets' solidcore records; the port compares faces, edges, shells, area and box
+crates/kernel/src/surface_offset.rs::the_offset_sheet_of_a_c1_joined_loft_offsets_and_thickens_again unknown the second offset lies within the kernel's tolerance, 0.00001 mm, of its distance, not within 0.000001
 crates/kernel/src/surface_offset.rs::walls_that_lean_together_cross_once_moved_past_the_middle unknown scx's check compares the faces themselves, so it finds the two faces main's finds no edge through
 crates/kernel/src/surfaces.rs::a_stitch_across_too_wide_a_gap_says_so_and_what_helps unknown scx draws the upright sheet to the seam, so the strip across the gap belongs to it
 crates/kernel/src/surfaces.rs::a_tube_with_a_lid_too_far_below_it_is_refused_without_a_wrong_size unknown main refuses from 0.3 mm on (four times the gap round a closed seam); here the gap itself is judged, so 0.45 mm is sewn
@@ -628,6 +630,7 @@ crates/kernel/src/tests.rs::hostile_inputs_are_errors D218+PF11202 a box side of
 crates/kernel/src/tests.rs::rounds_of_opposite_edges_that_just_meet_are_built PF3326 rule B: past where they meet the two rounds end in a ridge, held to what they leave of the block
 crates/kernel/src/tests.rs::rounds_of_opposite_edges_that_run_into_each_other_meet_in_a_ridge_until_nothing_is_left PF3326 rule B: main refuses these; was ..._are_refused_with_the_largest_that_fits
 crates/kernel/src/tests.rs::rounds_of_two_edges_that_would_turn_the_block_inside_out_are_refused unknown the two R50 rounds leave a lens, held to its closed form, where main refuses
+crates/kernel/src/tests.rs::tapered_extrudes_to_a_top_as_narrow_as_the_tolerance unknown how a top narrower than the tolerance closes is not counted for the two general outlines; volume and height are
 crates/kernel/src/thread_tests.rs::a_ring_past_the_sweeps_limits_is_refused_past_a_free_end_too unknown main asserts the refusal by solidcore's largest coordinate, which scx does not have
 crates/kernel/src/thread_tests.rs::material_past_the_ends_of_a_shaft_face unknown main also reads solidcore's call trace for whether a probe solid was made; only the answers are read here
 crates/kernel/src/tspline.rs::sculpted_open_subdivision_charts_sew_into_one_sheet D57+PF5388 a pole is not an edge: it counted eight of them

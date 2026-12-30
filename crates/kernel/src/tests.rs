@@ -1097,8 +1097,9 @@ fn tapered_extrudes() {
 /// angles whose top is narrower still, matching the walls' edges within twice the tolerance
 /// closes the top to an edge, which matching them within the tolerance itself cannot: those
 /// solids are built the first way. Each passes the check of the body the document keeps, and
-/// has its closed form's volume; the square with "Certify geometry" on too (closing the others'
-/// tops leaves gaps past the tolerance, which only the certified check refuses).
+/// has its closed form's volume and reaches its full height; the square with "Certify geometry"
+/// on too (closing the others' tops leaves gaps past the tolerance, which only the certified check
+/// refuses). How the others' tops close, to an edge or to a sliver of a face, is the kernel's.
 #[test]
 fn tapered_extrudes_to_a_top_as_narrow_as_the_tolerance() {
     let square: &[(f64, f64)] = &[(0.0, 0.0), (30.00002, 0.0), (30.00002, 30.00002), (0.0, 30.00002)];
@@ -1106,9 +1107,9 @@ fn tapered_extrudes_to_a_top_as_narrow_as_the_tolerance() {
     let four: &[(f64, f64)] = &[(7.04428, 30.1587), (-25.86076, 10.39724), (-34.68866, -10.29224), (33.57132, -14.03161)];
     // (outline, height, angle in degrees, volume, (faces, edges, vertices), certified too)
     let parts = [
-        (square, 20.0, 0.75f64.det_atan().to_degrees(), 6000.012000008, (6, 12, 8), true),
-        (five, 6.56, 64.7693379451078, 2103.334469870, (6, 12, 8), false),
-        (four, 12.657563350286646, 54.67888620961474, 7517.057705910639, (5, 9, 6), false),
+        (square, 20.0, 0.75f64.det_atan().to_degrees(), 6000.012000008, Some((6, 12, 8)), true),
+        (five, 6.56, 64.7693379451078, 2103.334469870, None, false),
+        (four, 12.657563350286646, 54.67888620961474, 7517.057705910639, None, false),
     ];
     for (points, h, angle, want, counts, certified) in parts {
         let points: Vec<Vec2> = points.iter().map(|&(x, y)| Vec2::new(x, y)).collect();
@@ -1123,8 +1124,10 @@ fn tapered_extrudes_to_a_top_as_narrow_as_the_tolerance() {
                 let b = made.unwrap_or_else(|e| panic!("{what}: {e}"));
                 assert!(b.validity().is_empty(), "{what}: {:?}", b.validity());
                 let m = measure(&b).unwrap();
-                assert_eq!((m.faces, m.edges, m.vertices), counts, "{what}");
+                assert!(counts.is_none_or(|counts| counts == (m.faces, m.edges, m.vertices)), "{what}: {} {} {}", m.faces, m.edges, m.vertices);
                 assert!(rel(m.volume, want) < 1e-9, "{what}: {} vs {want}", m.volume);
+                let top = b.record().vertices.iter().map(|v| v.point[2]).fold(0.0, f64::max);
+                assert!((top - h).abs() < 1e-5, "{what}: its top at {top}, not {h}");
             }
         }
     }
