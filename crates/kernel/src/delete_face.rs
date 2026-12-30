@@ -2970,7 +2970,7 @@ mod tests {
             let out = (11.0_f64 - thick).max(0.0);
             let expected = 1200.0 * thick - PI * (1331.0 - out.powi(3)) / 3.0;
             let wall = cylinder_faces(&blind);
-            let floor = faces_where(&blind, |p| (p.z - (thick - 4.0)).abs() < 1e-9 && (p.x - 20.0).hypot(p.y - 15.0) < 10.1);
+            let floor = faces_where(&blind, |p| (p.z - (thick - 4.0)).abs() < 1e-9 && (p.x - 20.0).det_hypot(p.y - 15.0) < 10.1);
             assert_eq!((wall.len(), floor.len()), (1, 1), "{thick}");
             let stopped = 1200.0 * thick - PI * (1331.0 - 343.0) / 3.0;
             for (picks, expected, faces) in [(vec![wall[0], floor[0]], expected, 7), (wall, stopped, 8)] {
@@ -3071,7 +3071,7 @@ mod tests {
         let shared: f64 = (0..n).map(slice).sum();
         let expected = 24000.0 - 1331.0 * PI / 3.0 - (40.0 * PI - shared);
         let wall: Vec<usize> = cylinder_faces(&blind).into_iter().filter(|f| faces_where(&blind, |p| p.z > 15.9).contains(f)).collect();
-        let floor = faces_where(&blind, |p| (p.z - 16.0).abs() < 1e-9 && (p.x - 20.0).hypot(p.y - 15.0) < 10.1);
+        let floor = faces_where(&blind, |p| (p.z - 16.0).abs() < 1e-9 && (p.x - 20.0).det_hypot(p.y - 15.0) < 10.1);
         assert_eq!((wall.len(), floor.len()), (1, 1), "{wall:?} {floor:?}");
         // Test change: the wall alone leaves the floor, which nobody picked, and the cone stops on
         // it with radius 7, 4 above the bore. Main takes the floor along and gives `expected`.
