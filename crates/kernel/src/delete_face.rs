@@ -2975,7 +2975,7 @@ mod tests {
             let stopped = 1200.0 * thick - PI * (1331.0 - 343.0) / 3.0;
             for (picks, expected, faces) in [(vec![wall[0], floor[0]], expected, 7), (wall, stopped, 8)] {
                 let grown = super::delete_faces_grown(&blind, &picks).unwrap();
-                assert_eq!(grown.added, [], "{thick} {picks:?}");
+                assert!(grown.added.is_empty(), "{thick} {picks:?}: {:?}", grown.added);
                 let healed = grown.body;
                 let v = healed.volume_at(1e-6).unwrap();
                 assert!((v - expected).abs() < 1e-7 * expected, "{thick} {picks:?}: {v} vs {expected}");
