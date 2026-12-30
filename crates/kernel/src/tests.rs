@@ -1126,7 +1126,7 @@ fn tapered_extrudes_to_a_top_as_narrow_as_the_tolerance() {
                 let m = measure(&b).unwrap();
                 assert!(counts.is_none_or(|counts| counts == (m.faces, m.edges, m.vertices)), "{what}: {} {} {}", m.faces, m.edges, m.vertices);
                 assert!(rel(m.volume, want) < 1e-9, "{what}: {} vs {want}", m.volume);
-                let top = b.record().vertices.iter().map(|v| v.point[2]).fold(0.0, f64::max);
+                let top = m.bbox.max.z;
                 assert!((top - h).abs() < 1e-5, "{what}: its top at {top}, not {h}");
             }
         }
