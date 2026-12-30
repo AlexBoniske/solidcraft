@@ -501,6 +501,8 @@ crates/kernel/src/corner_g2_tests.rs::a_mixed_convexity_corner_is_refused PF5803
 crates/kernel/src/corner_g2_tests.rs::a_setback_too_short_for_the_fill_does_not_claim_to_build_the_g2_corner PF2026 the port's version expected scx's "1.017 times them builds it" and a G2 corner built at 3.57
 crates/kernel/src/corner_g2_tests.rs::a_shell_under_a_g2_corner_is_sized_by_the_patch_on_its_face PF5742 the 2 wall's refusal offered a thinner wall that the hint had tried and built
 crates/kernel/src/delete_face.rs::delete_fillet_chamfer_hole_and_boss_faces D98 the refusal named the deleted face by its index from 0
+crates/kernel/src/delete_face.rs::deleting_a_blind_chamfered_holes_wall_trims_the_cone_by_a_hole_across_it unknown the wall alone leaves the floor nobody picked, where main takes it along
+crates/kernel/src/delete_face.rs::deleting_a_blind_chamfered_holes_wall_trims_the_cone_by_the_underside unknown the wall alone leaves the floor nobody picked, where main takes it along
 crates/kernel/src/delete_face.rs::deleting_a_pocket_flat_alone_is_refused unknown the refusal names the end walls to select too, and with them the shaft is whole again, 4000 pi; main asks for planar neighbours only
 crates/kernel/src/delete_face.rs::deleting_a_round_between_curved_supports_restores_the_sharp_rim D144+PF7072+PF7158 the round is one face where main has two
 crates/kernel/src/delete_face.rs::deleting_two_of_three_tangent_rounds_names_the_third unknown the corner's round is an exact torus on scx, a free-form face in main, so the straight ones are told by their radius and axis
