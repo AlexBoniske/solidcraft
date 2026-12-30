@@ -1583,25 +1583,40 @@ mod tests {
 
     /// Both chamfers of a tube picked (every blend face there is): the refusal does not ask for
     /// "all the round faces" (#31702).
+    ///
+    /// Test change: or the tube is whole again, pi (20² - 14²) 60; with its bore picked too, the
+    /// round bar, pi 20² 60.
     #[test]
     fn deleting_every_chamfer_of_a_tube_does_not_ask_for_more_round_faces() {
         let tube = turned(&[(14.0, 0.0), (20.0, 0.0), (20.0, 60.0), (14.0, 60.0)]);
         let chamfered = chamfer(&tube, &[Vec3::new(14.0, 0.0, 60.0), Vec3::new(20.0, 0.0, 60.0)], 2.0).unwrap();
         let cones = cone_faces(&chamfered, false);
         assert_eq!(cones.len(), 2, "{cones:?}");
-        let e = delete_faces(&chamfered, &cones).unwrap_err().to_string();
-        assert!(!e.contains("select all the round faces"), "{e}");
-        assert!(e.contains("no round or chamfer could be taken off"), "{e}");
+        let whole = |body: &crate::Body, want: f64| {
+            let v = body.volume_at(1e-6).unwrap();
+            assert!((v - want).abs() < 1e-7 * want && crate::validity::crossing(body).unwrap().is_none(), "{v} not {want}");
+        };
+        match delete_faces(&chamfered, &cones).map_err(|e| e.to_string()) {
+            Ok(tube) => whole(&tube, 12240.0 * std::f64::consts::PI),
+            Err(e) => {
+                assert!(!e.contains("select all the round faces"), "{e}");
+                assert!(e.contains("no round or chamfer could be taken off"), "{e}");
+            }
+        }
         // The issue's second row: both chamfers and the bore wall (radius 14). Neither wall is a
         // round, so no face is offered as one worth adding.
         let bore = (0..chamfered.face_count())
             .find(|&i| matches!(crate::offset::surf_of(&chamfered, i), Some(crate::offset::Surf::Cylinder { r, .. }) if (r - 14.0).abs() < 1e-6))
             .expect("the bore wall");
         let picked: Vec<usize> = cones.iter().copied().chain([bore]).collect();
-        let e = delete_faces(&chamfered, &picked).unwrap_err().to_string();
-        assert!(e.contains("no round or chamfer could be taken off"), "{e}");
-        assert!(!e.contains("worth adding") && !e.contains("select all the round faces"), "{e}");
-        assert!(!e.contains("is only") && !e.contains("Include face"), "no face is offered as a round: {e}");
+        match delete_faces(&chamfered, &picked).map_err(|e| e.to_string()) {
+            Ok(bar) => whole(&bar, 24000.0 * std::f64::consts::PI),
+            Err(e) => {
+                assert!(e.contains("no round or chamfer could be taken off"), "{e}");
+                assert!(!e.contains("worth adding") && !e.contains("select all the round faces"), "{e}");
+                assert!(!e.contains("is only") && !e.contains("Include face"), "no face is offered as a round: {e}");
+            }
+        }
     }
 
     /// Two of the three tangent rounds round a corner picked: the refusal names the third.

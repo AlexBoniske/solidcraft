@@ -693,6 +693,11 @@ fn fillet_max_finds_the_largest_radius_that_works() {
 /// own: 24000 less (1 − π/4)·25² along 20, twice, 18634.95 mm³. R50 overflows both faces of each
 /// edge, and the two rounds meet past them: SMLib's result encloses no positive volume (turned
 /// inside out), which is refused as too large, never returned as a body.
+///
+/// Test change: what both rounds leave is right too. Their axes are at (-10, 50) and (50, -20),
+/// `d` = √(60² + 70²) apart, and the body is the lens inside both circles, 20 high:
+/// 20 (5000 acos(d / 100) - d / 2 √(10000 - d²)) = 4062.7994 mm³. It lies inside the block: its
+/// two points are on the line across the middle of `d`, 19.4 from (20, 15).
 #[test]
 fn rounds_of_two_edges_that_would_turn_the_block_inside_out_are_refused() {
     let b = extrude(&Plane::XY, &[rect(40.0, 30.0)], 0.0, 20.0).unwrap().pop().unwrap();
@@ -702,8 +707,15 @@ fn rounds_of_two_edges_that_would_turn_the_block_inside_out_are_refused() {
     let want = 24000.0 - 2.0 * (1.0 - PI / 4.0) * 625.0 * 20.0;
     assert!((want - 18634.95).abs() < 0.005, "{want}");
     assert!(rel(measure(&fits).unwrap().volume, want) < 1e-6, "{}", measure(&fits).unwrap().volume);
-    let e = fillet_removing(&b, &edges, 50.0, FilletTurn::Mitre).unwrap_err();
-    assert!(matches!(e, KernelError::TooLarge(_)), "{e}");
+    match fillet_removing(&b, &edges, 50.0, FilletTurn::Mitre) {
+        Ok((lens, _)) => {
+            let d = 8500_f64.sqrt();
+            let want = 20.0 * (5000.0 * (d / 100.0).det_acos() - d / 2.0 * 1500_f64.sqrt());
+            let got = measure(&lens).unwrap().volume;
+            assert!(rel(got, want) < 1e-6 && crate::validity::crossing(&lens).unwrap().is_none(), "{got} not {want}");
+        }
+        Err(e) => assert!(matches!(e, KernelError::TooLarge(_)), "{e}"),
+    }
 }
 
 /// What two rounds of `r` on the opposite uprights (l, 0) and (0, w) of an l x w x 20 block leave of

@@ -476,6 +476,7 @@ crates/kernel/src/blend.rs::a_concave_round_is_whole_where_it_stands_over_the_bo
 crates/kernel/src/blend.rs::a_concave_round_just_past_its_face_builds unknown one face from the edge alone, not two
 crates/kernel/src/blend.rs::a_corner_chamfer_beside_a_separate_circular_tube_builds D181 a refusal names a size that builds, not the largest that fits
 crates/kernel/src/blend.rs::a_distance_and_angle_chamfer_by_a_wall_runs_on_past_the_tops_end unknown this asserted scx refuses the chamfer plain (the concave chain's overflow, row BL16, not built)
+crates/kernel/src/blend.rs::a_distance_and_angle_chamfer_reaching_past_the_carried_on_slab_keeps_the_plain_refusal unknown the plain chamfer builds at 88.7 degrees, held to the closed form
 crates/kernel/src/blend.rs::a_distance_and_angle_chamfer_runs_on_past_where_its_face_turns_into_a_round unknown one face from the edge alone, not two
 crates/kernel/src/blend.rs::a_distance_angle_chamfer_a_little_too_large_is_refused unknown main also counts the work of solidcore's sampling, which scx has not.
 crates/kernel/src/blend.rs::a_round_cutting_through_a_thin_wall_into_the_hollow_is_refused_naming_the_largest_that_fits PF5315 the refusal is the TooLarge kind, read from the typed error
@@ -489,6 +490,7 @@ crates/kernel/src/blend.rs::a_two_sided_chamfer_that_is_not_carried_on_is_the_pl
 crates/kernel/src/blend.rs::boss_chamfer_sides_section D99+PF5783 the foot on the boss's circle was the chord from the edge, not the distance round it
 crates/kernel/src/blend.rs::scx_overflow_gap D56 row codes are kept out of the user's words, in the log and the code alone)
 crates/kernel/src/blend.rs::the_largest_chamfer_of_a_bored_ball_s_rims_is_found D99 the distance is measured along the wall, so the rims' chamfers meet at half of it, 9.798
+crates/kernel/src/blend.rs::wall_blends_run_on_past_the_tops_end unknown the plain chamfer builds past the top's end too, held to the same closed form
 crates/kernel/src/blend_corner.rs::corners_refuse_what_they_cannot_build D18 b's pick is carried, not dropped, so its R2 round is cut too where it lies inside what R25 leaves
 crates/kernel/src/blend_variable.rs::fine_volume D30+PF3378 this was the volume of a 5e-4 mm chord mesh, from when measure took a coarser mesh at a blend closed to a...
 crates/kernel/src/blend_variable.rs::taper_follows_the_room_along_the_edge D49+PF5378+PF5401 the ledge's R3 was asserted refused as too large, the case the taper was written for (#293, #749)
@@ -505,6 +507,7 @@ crates/kernel/src/delete_face.rs::deleting_a_blind_chamfered_holes_wall_trims_th
 crates/kernel/src/delete_face.rs::deleting_a_blind_chamfered_holes_wall_trims_the_cone_by_the_underside unknown the wall alone leaves the floor nobody picked, where main takes it along
 crates/kernel/src/delete_face.rs::deleting_a_pocket_flat_alone_is_refused unknown the refusal names the end walls to select too, and with them the shaft is whole again, 4000 pi; main asks for planar neighbours only
 crates/kernel/src/delete_face.rs::deleting_a_round_between_curved_supports_restores_the_sharp_rim D144+PF7072+PF7158 the round is one face where main has two
+crates/kernel/src/delete_face.rs::deleting_every_chamfer_of_a_tube_does_not_ask_for_more_round_faces unknown both chamfers come off and the tube is whole, where main refuses
 crates/kernel/src/delete_face.rs::deleting_two_of_three_tangent_rounds_names_the_third unknown the corner's round is an exact torus on scx, a free-form face in main, so the straight ones are told by their radius and axis
 crates/kernel/src/display_plan_tests.rs::a_face_a_display_plan_leaves_out_is_kept_with_the_body D30+D42+D98 this read "the whole proved display replaces the holed sampled one"
 crates/kernel/src/display_plan_tests.rs::a_plan_with_a_face_left_out_is_noted_as_a_hole D98 the notes read "face 2", "edge 3" for face index 2 and edge index 3
@@ -531,7 +534,11 @@ crates/kernel/src/mesh_memo_tests.rs::cylinder_face_reaches_the_peak_of_a_traced
 crates/kernel/src/mesh_memo_tests.rs::face_list_keeps_the_exterior_faces_of_a_partitioned_solid unknown scx counts a shell for each region's side (ruling 2026-12-23, row 14)
 crates/kernel/src/modify_history_tests.rs::a_ball_on_a_corner_shells_or_names_a_thinner_wall_that_builds unknown main expects the refusal, for a gap solidcore leaves open; a shell that builds is as good an answer.
 crates/kernel/src/modify_history_tests.rs::a_closed_shell_of_crossing_bosses_says_their_insets_part D53+PF4420 this read TopologyChanges, scx's general refusal
+crates/kernel/src/modify_history_tests.rs::a_drafted_or_turned_floor_through_the_underside_is_refused unknown the floor opens the underside, held to the volume by hand, where main refuses
+crates/kernel/src/modify_history_tests.rs::a_floor_between_walls_that_lean_the_same_way_slides_as_it_goes unknown the bore passed whole is built, held to the volume by hand, where main refuses
+crates/kernel/src/modify_history_tests.rs::a_floor_moved_past_a_slot_or_onto_the_underside_past_a_bore_is_refused unknown the slot passed whole is built, held to the volume by hand, where main refuses
 crates/kernel/src/modify_history_tests.rs::a_floor_turned_or_drafted_past_a_bore_or_a_hollow_opens_it unknown scx builds the two moves past the bore that main refuses, to volumes worked out in the comment
+crates/kernel/src/modify_history_tests.rs::a_floor_with_a_chamfer_on_its_way_out_is_refused_with_no_false_limit unknown a chamfer at the foot leaves a boss of the hole's section, where main refuses
 crates/kernel/src/modify_history_tests.rs::a_fold_names_its_room_as_the_largest_wall_and_tries_no_thinner_wall PF5384+PF5742 this test (PF5384) expected no largest wall for a fold and the hint to try thinner walls under its limit
 crates/kernel/src/modify_history_tests.rs::a_move_that_gives_back_one_piece_of_three_is_not_the_body unknown main also asks its own step that puts back a piece solidcore lost, which is not here.
 crates/kernel/src/modify_history_tests.rs::a_round_beside_a_face_moved_over_a_piece_goes_along unknown main tells of no round in the first, which its kernel's own move refuses and the swept space makes; here...
@@ -612,6 +619,7 @@ crates/kernel/src/tests.rs::fillet_max_finds_the_largest_radius_that_works D39 t
 crates/kernel/src/tests.rs::hostile_inputs_are_errors D218+PF11202 a box side of exactly 1e-5 mm is a box, only a thinner one is refused
 crates/kernel/src/tests.rs::rounds_of_opposite_edges_that_just_meet_are_built PF3326 rule B: past where they meet the two rounds end in a ridge, held to what they leave of the block
 crates/kernel/src/tests.rs::rounds_of_opposite_edges_that_run_into_each_other_meet_in_a_ridge_until_nothing_is_left PF3326 rule B: main refuses these; was ..._are_refused_with_the_largest_that_fits
+crates/kernel/src/tests.rs::rounds_of_two_edges_that_would_turn_the_block_inside_out_are_refused unknown the two R50 rounds leave a lens, held to its closed form, where main refuses
 crates/kernel/src/thread_tests.rs::a_ring_past_the_sweeps_limits_is_refused_past_a_free_end_too unknown main asserts the refusal by solidcore's largest coordinate, which scx does not have
 crates/kernel/src/thread_tests.rs::material_past_the_ends_of_a_shaft_face unknown main also reads solidcore's call trace for whether a probe solid was made; only the answers are read here
 crates/kernel/src/tspline.rs::sculpted_open_subdivision_charts_sew_into_one_sheet D57+PF5388 a pole is not an edge: it counted eight of them
