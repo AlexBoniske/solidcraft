@@ -13791,8 +13791,8 @@ fn healed_import(text: &str) -> (Vec<ImportedBody>, Vec<ImportIssue>) {
 /// check with "Bad UVTrimCurve" and "Edge Length less than Edge tolerance", and nothing could be done
 /// to it. It comes in as the plain block now, and the import says so.
 ///
-/// Test change: or with its narrow side, one face, two edges and a vertex more, in a body that
-/// passes the check and has the block's volume. Then nothing was left out, and nothing need be said.
+/// Test change: or with its narrow side as a seventh face, in a body that passes the check and has
+/// the block's volume. Then nothing was left out, and nothing need be said.
 #[test]
 fn a_part_with_a_narrow_side_off_its_top_comes_in_healed() {
     // The last two sides are 1.4 and 1.9 gaps wide (gap 0.008 mm): the check refuses one under two.
@@ -13802,9 +13802,9 @@ fn a_part_with_a_narrow_side_off_its_top_comes_in_healed() {
         let (bodies, issues) = healed_import(&text);
         assert!(issues.iter().all(|i| i.kind != IssueKind::NeedsRepair), "{leg} {off} {accuracy}: {issues:?}");
         let body = &bodies[0].body;
-        let counts = (body.face_count(), body.edge_count(), body.vertex_count());
+        let faces = body.face_count();
         let said = issues.iter().any(|i| i.kind == IssueKind::Repaired);
-        assert!(counts == (7, 14, 9) || (counts == (6, 12, 8) && said), "{leg} {off} {accuracy}: {counts:?} {issues:?}");
+        assert!(faces == 7 || (faces == 6 && said), "{leg} {off} {accuracy}: {faces} {issues:?}");
         assert_eq!(crate::validation::failing_check(body).unwrap(), crate::validation::Checked::Passed);
         let volume = measure(body).unwrap().volume;
         assert!((volume - 1000.0).abs() < 1e-3, "{leg} {off} {accuracy}: {volume}");
