@@ -945,7 +945,10 @@ fn a_boss_past_a_split_wall_descends_from_each_piece() {
 /// named that is more than the distance asked for.
 ///
 /// Test change: with the chamfer at the foot the floor has the hole's whole section again 1 above
-/// the foot, so past the mouth it is a boss of that section, as high as the floor went past it.
+/// the foot, so past the mouth it is a boss of that section, as high as the floor went past it. With
+/// the chamfer at the mouth the floor meets its slope on the way and is as wide as the slope is
+/// there, past the mouth too: t past it the round hole is 7 + t in radius, and the square hole and
+/// the slot, chamfered on one side, are 13 + t wide.
 #[test]
 fn a_floor_with_a_chamfer_on_its_way_out_is_refused_with_no_false_limit() {
     let block = box_solid(Vec3::ZERO, Vec3::new(40.0, 40.0, 20.0)).unwrap();
@@ -954,20 +957,21 @@ fn a_floor_with_a_chamfer_on_its_way_out_is_refused_with_no_false_limit() {
     let hole = cut(&cylinder(floor, Vec3::Z, 6.0, 10.0).unwrap());
     let square = cut(&box_solid(Vec3::new(14.0, 14.0, 10.0), Vec3::new(26.0, 26.0, 20.0)).unwrap());
     let slot = cut(&box_solid(Vec3::new(-1.0, 14.0, 10.0), Vec3::new(41.0, 26.0, 20.0)).unwrap());
-    let sections = [(&hole, std::f64::consts::PI * 36.0), (&square, 144.0), (&slot, 480.0)];
-    for (b, section, z) in sections.into_iter().flat_map(|(b, section)| [(b, section, 10.0), (b, section, 20.0)]) {
+    let pi = std::f64::consts::PI;
+    let round = |t: f64| pi * ((7.0 + t) * (7.0 + t) * (7.0 + t) - 343.0) / 3.0;
+    let sloped = |long: f64, t: f64| long * (13.0 * t + 0.5 * t * t);
+    let bosses = |t: f64| [(&hole, [pi * 36.0 * t, round(t)]), (&square, [144.0 * t, sloped(12.0, t)]), (&slot, [480.0 * t, sloped(40.0, t)])];
+    for (which, foot, z) in (0..3).flat_map(|which| [(which, 0, 10.0), (which, 1, 20.0)]) {
+        let b = bosses(0.0)[which].0;
         let side = if std::ptr::eq(b, &slot) { Vec3::new(20.0, 26.0, z) } else { Vec3::new(26.0, 20.0, z) };
         let b = crate::chamfer(b, &[side], 1.0).unwrap();
         for by in [11.5, 14.0] {
             match crate::offset_faces(&b, &[floor], by) {
-                Ok(boss) if z < 20.0 => {
-                    let (got, want) = (boss.measured_volume().unwrap(), 32000.0 + section * (by - 10.0));
+                Ok(boss) => {
+                    let (got, want) = (boss.measured_volume().unwrap(), 32000.0 + bosses(by - 10.0)[which].1[foot]);
                     assert!((got - want).abs() < 1e-6 && crate::validity::crossing(&boss).unwrap().is_none(), "{z} {by}: {got} not {want}");
                 }
-                moved => {
-                    let e = moved.map(|r| r.measured_volume()).unwrap_err().to_string();
-                    assert!(!e.contains("less than"), "{z} {by}: {e}");
-                }
+                Err(e) => assert!(!e.to_string().contains("less than"), "{z} {by}: {e}"),
             }
         }
     }
