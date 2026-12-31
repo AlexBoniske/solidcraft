@@ -1423,6 +1423,7 @@ mod tests {
             "select.all",
             "select.boundary",
             "select.clear",
+            "select.components",
             "select.edge_loop",
             "select.filter",
             "select.invert",
